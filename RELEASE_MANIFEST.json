@@ -1,0 +1,42 @@
+{
+  "project": "AgendaHub SaaS",
+  "version": "2.0.0",
+  "release_date": "2026-07-25",
+  "primary_purpose": "GitHub portfolio showcase",
+  "entry_points": {
+    "repository_presentation": "README.md",
+    "static_showcase": "showcase/index.html",
+    "application": "app/main.py",
+    "local_demo_windows": "scripts/demo.ps1",
+    "local_demo_unix": "scripts/demo.sh",
+    "docker": "compose.yaml"
+  },
+  "validation": {
+    "tests_passed": 14,
+    "tests_failed": 0,
+    "coverage_percent": 84.83,
+    "coverage_minimum_percent": 75,
+    "python_compile": "passed",
+    "javascript_syntax": "passed",
+    "repository_integrity": "passed",
+    "migration_cycle_sqlite": "passed",
+    "http_smoke": "passed",
+    "zip_integrity": "performed after packaging",
+    "local_ruff_rerun": "blocked by package registry HTTP 503; enforced in CI",
+    "local_docker_build": "not run because Docker Engine was unavailable; enforced in CI"
+  },
+  "demo_seed": {
+    "services": 4,
+    "professionals": 2,
+    "customers": 5,
+    "appointments": 10
+  },
+  "external_hosting_required": false,
+  "optional_targets": [
+    "GitHub Pages",
+    "Docker",
+    "Railway",
+    "Render",
+    "self-hosted server"
+  ]
+}

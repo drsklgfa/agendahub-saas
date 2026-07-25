@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 84" role="img" aria-labelledby="title desc">
+  <title id="title">AgendaHub</title><desc id="desc">Logotipo do projeto AgendaHub SaaS</desc>
+  <rect width="84" height="84" rx="24" fill="#176b5b"/>
+  <path d="M24 58 39 25h8l15 33h-9l-3-8H36l-3 8Zm15-16h8l-4-10Z" fill="#fff"/>
+  <path d="M59 25h8v33h-8V45H49v-7h10Z" fill="#bdebdc"/>
+  <text x="104" y="52" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#132520">AgendaHub</text>
+  <text x="106" y="70" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#176b5b">SAAS · PORTFOLIO EDITION</text>
+</svg>

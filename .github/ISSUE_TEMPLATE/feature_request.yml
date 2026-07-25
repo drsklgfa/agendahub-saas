@@ -1,0 +1,18 @@
+name: Sugerir melhoria
+description: Proponha uma evolução funcional ou técnica.
+title: "[Melhoria]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: Problema ou oportunidade
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Solução sugerida
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Critérios de aceite

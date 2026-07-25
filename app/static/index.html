@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AgendaHub SaaS - sistema multiempresa de agendamento de serviços">
+  <title>AgendaHub SaaS</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main id="public-booking-view" class="public-shell hidden">
+    <section class="public-container">
+      <header class="public-header">
+        <div class="sidebar-brand public-brand"><span>AH</span><strong>AgendaHub</strong></div>
+        <a class="text-link" href="/">Acesso da equipe</a>
+      </header>
+      <section class="public-hero">
+        <p class="eyebrow">Agendamento online</p>
+        <h1 id="public-company-name">Carregando empresa...</h1>
+        <p id="public-company-timezone" class="muted"></p>
+      </section>
+      <div class="public-grid">
+        <section class="panel">
+          <div class="panel-header"><div><p class="eyebrow">1. Atendimento</p><h3>Escolha o melhor horário</h3></div></div>
+          <form id="public-booking-form" class="form-grid">
+            <label class="full">Serviço<select id="public-service" required></select></label>
+            <label class="full">Profissional<select id="public-professional" required></select></label>
+            <label>Data<input id="public-date" type="date" required></label>
+            <label>Horário<select id="public-slot" required><option value="">Selecione os dados acima</option></select></label>
+            <label class="full">Observações<textarea id="public-notes" rows="3" maxlength="2000"></textarea></label>
+            <div class="section-divider full"><span>2. Seus dados</span></div>
+            <label class="full checkbox-label"><input id="public-existing-account" type="checkbox"> Já possuo cadastro nesta empresa</label>
+            <label id="public-name-wrap" class="full">Nome completo<input id="public-name" maxlength="150"></label>
+            <label>E-mail<input id="public-email" type="email" required autocomplete="email"></label>
+            <label>Telefone<input id="public-phone" maxlength="30" autocomplete="tel"></label>
+            <label class="full">Senha<input id="public-password" type="password" minlength="8" maxlength="128" required autocomplete="current-password"></label>
+            <button class="primary full" type="submit">Finalizar agendamento</button>
+          </form>
+          <div id="public-success" class="success-box hidden" role="status"></div>
+        </section>
+        <aside class="public-aside">
+          <article class="panel public-info-card">
+            <p class="eyebrow">Como funciona</p>
+            <h3>Reserva segura e imediata</h3>
+            <p>O horário é validado novamente no momento da confirmação. Se outra pessoa reservar antes, você receberá uma mensagem para escolher outro horário.</p>
+          </article>
+          <article class="panel public-info-card">
+            <p class="eyebrow">Privacidade</p>
+            <h3>Dados separados por empresa</h3>
+            <p>Seu cadastro e seus agendamentos ficam vinculados somente à empresa selecionada.</p>
+          </article>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <main id="login-view" class="auth-shell">
+    <section class="auth-showcase" aria-label="Apresentação do AgendaHub">
+      <div class="showcase-brand"><span>AH</span><strong>AgendaHub</strong><em>Portfolio Edition</em></div>
+      <div class="showcase-copy">
+        <p class="eyebrow light">Gestão de serviços em uma experiência única</p>
+        <h1>Agenda organizada.<br>Negócio em movimento.</h1>
+        <p>Uma demonstração completa de SaaS multiempresa com agenda inteligente, gestão de equipe, clientes e reservas públicas.</p>
+      </div>
+      <div class="showcase-kpis">
+        <article><strong>4</strong><span>perfis de acesso</span></article>
+        <article><strong>100%</strong><span>responsivo</span></article>
+        <article><strong>1 comando</strong><span>para executar</span></article>
+      </div>
+      <div class="dashboard-preview" aria-hidden="true">
+        <div class="preview-top"><span>Resumo semanal</span><span class="preview-live">● Online</span></div>
+        <div class="preview-metrics"><b>28<small>Atendimentos</small></b><b>R$ 4.320<small>Receita prevista</small></b><b>92%<small>Ocupação</small></b></div>
+        <div class="preview-bars"><i style="height:42%"></i><i style="height:66%"></i><i style="height:54%"></i><i style="height:88%"></i><i style="height:76%"></i><i style="height:36%"></i><i style="height:22%"></i></div>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <div class="auth-card-header">
+        <div class="brand-mark">AH</div>
+        <span class="portfolio-chip">Ambiente demonstrativo</span>
+      </div>
+      <p class="eyebrow">Acesso ao painel</p>
+      <h2>Bem-vindo ao AgendaHub</h2>
+      <p class="muted">Use uma conta de demonstração ou informe suas credenciais.</p>
+
+      <div class="profile-switcher" aria-label="Selecionar perfil demonstrativo">
+        <button type="button" data-demo-email="owner@demo.com">Proprietário</button>
+        <button type="button" data-demo-email="admin@demo.com">Administrador</button>
+        <button type="button" data-demo-email="professional@demo.com">Profissional</button>
+        <button type="button" data-demo-email="customer@demo.com">Cliente</button>
+      </div>
+
+      <form id="login-form" class="stack">
+        <label>Empresa
+          <input id="tenant-slug" value="clinica-demo" autocomplete="organization" required>
+        </label>
+        <label>E-mail
+          <input id="email" type="email" value="owner@demo.com" autocomplete="username" required>
+        </label>
+        <label>Senha
+          <input id="password" type="password" value="Demo@123" autocomplete="current-password" required>
+        </label>
+        <button class="primary login-button" type="submit">Entrar no painel <span aria-hidden="true">→</span></button>
+      </form>
+
+      <div class="demo-box">
+        <strong>Dados prontos para avaliação</strong>
+        <span>Empresa: clinica-demo</span>
+        <span>Senha para todos os perfis: Demo@123</span>
+      </div>
+      <div class="auth-links"><a class="text-link" href="/agendar/clinica-demo">Conhecer página pública</a><a class="text-link" href="/docs" target="_blank" rel="noreferrer">Explorar API</a></div>
+    </section>
+  </main>
+
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand"><span>AH</span><strong>AgendaHub</strong></div>
+      <nav id="main-nav">
+        <button data-view="dashboard" class="nav-item active"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Visão geral</span></button>
+        <button data-view="appointments" class="nav-item"><span class="nav-icon" aria-hidden="true">◷</span><span class="nav-label">Agendamentos</span></button>
+        <button data-view="services" class="nav-item"><span class="nav-icon" aria-hidden="true">◇</span><span class="nav-label">Serviços</span></button>
+        <button data-view="professionals" class="nav-item"><span class="nav-icon" aria-hidden="true">◎</span><span class="nav-label">Profissionais</span></button>
+        <button data-view="customers" class="nav-item"><span class="nav-icon" aria-hidden="true">♙</span><span class="nav-label">Clientes</span></button>
+      </nav>
+      <div class="sidebar-footer">
+        <small id="tenant-name"></small>
+        <strong id="user-name"></strong>
+        <span id="user-role" class="pill"></span>
+        <button id="logout-button" class="ghost">Sair</button>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Painel operacional</p>
+          <h2 id="page-title">Visão geral</h2>
+        </div>
+        <div class="topbar-actions">
+          <span id="current-date" class="date-chip"></span>
+          <span id="connection-state" class="status-dot">API online</span>
+          <a id="public-page-link" class="secondary button-link" href="/agendar/clinica-demo" target="_blank" rel="noreferrer">Página pública</a>
+          <button id="refresh-button" class="secondary">Atualizar</button>
+          <span class="user-avatar" aria-hidden="true">AH</span>
+        </div>
+      </header>
+
+      <section id="view-dashboard" class="view active">
+        <div id="summary-cards" class="card-grid"></div>
+        <div class="analytics-grid">
+          <article class="panel insight-panel">
+            <div class="panel-header"><div><p class="eyebrow">Movimento</p><h3>Agenda dos próximos 7 dias</h3></div><span class="panel-tag">tempo real</span></div>
+            <div id="weekly-chart" class="weekly-chart" aria-label="Gráfico de agendamentos da semana"></div>
+          </article>
+          <article class="panel insight-panel">
+            <div class="panel-header"><div><p class="eyebrow">Desempenho</p><h3>Status dos atendimentos</h3></div></div>
+            <div id="status-breakdown" class="status-breakdown"></div>
+          </article>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <div><p class="eyebrow">Próximos horários</p><h3>Agenda recente</h3></div>
+          </div>
+          <div id="dashboard-appointments" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="view-appointments" class="view">
+        <div class="split-grid">
+          <div class="panel">
+            <div class="panel-header"><div><p class="eyebrow">Novo</p><h3>Criar agendamento</h3></div></div>
+            <form id="appointment-form" class="form-grid">
+              <label>Serviço<select id="appointment-service" required></select></label>
+              <label>Profissional<select id="appointment-professional" required></select></label>
+              <label>Data<input id="appointment-date" type="date" required></label>
+              <label id="appointment-customer-wrap">Cliente<select id="appointment-customer"></select></label>
+              <label class="full">Horário<select id="appointment-slot" required><option value="">Selecione serviço, profissional e data</option></select></label>
+              <label class="full">Observações<textarea id="appointment-notes" rows="3" maxlength="2000"></textarea></label>
+              <button class="primary full" type="submit">Confirmar agendamento</button>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><p class="eyebrow">Filtros</p><h3>Agenda</h3></div></div>
+            <div class="filters">
+              <select id="appointment-status-filter">
+                <option value="">Todos os status</option>
+                <option value="pending">Pendente</option>
+                <option value="confirmed">Confirmado</option>
+                <option value="completed">Concluído</option>
+                <option value="cancelled">Cancelado</option>
+                <option value="no_show">Não compareceu</option>
+              </select>
+              <button id="filter-appointments" class="secondary">Filtrar</button>
+            </div>
+            <div id="appointments-list" class="table-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-services" class="view">
+        <div class="split-grid">
+          <div class="panel">
+            <div class="panel-header"><div><p class="eyebrow">Cadastro</p><h3>Novo serviço</h3></div></div>
+            <form id="service-form" class="form-grid">
+              <label class="full">Nome<input id="service-name" required maxlength="120"></label>
+              <label>Duração (min)<input id="service-duration" type="number" min="5" max="720" value="60" required></label>
+              <label>Intervalo (min)<input id="service-buffer" type="number" min="0" max="240" value="0" required></label>
+              <label>Preço (R$)<input id="service-price" type="number" min="0" step="0.01" value="0" required></label>
+              <label>Cancelamento (h)<input id="service-cancel-window" type="number" min="0" max="720" value="24" required></label>
+              <label class="full">Descrição<textarea id="service-description" rows="3" maxlength="2000"></textarea></label>
+              <button class="primary full" type="submit">Salvar serviço</button>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><p class="eyebrow">Catálogo</p><h3>Serviços cadastrados</h3></div></div>
+            <div id="services-list" class="cards-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-professionals" class="view">
+        <div class="split-grid">
+          <div class="panel">
+            <div class="panel-header"><div><p class="eyebrow">Equipe</p><h3>Novo profissional</h3></div></div>
+            <form id="professional-form" class="form-grid">
+              <label class="full">Nome<input id="professional-name" required></label>
+              <label>E-mail<input id="professional-email" type="email" required></label>
+              <label>Senha inicial<input id="professional-password" type="password" value="Prof@123" minlength="8" required></label>
+              <label class="full">Serviços<select id="professional-services" multiple size="4"></select></label>
+              <label class="full">Biografia<textarea id="professional-bio" rows="3"></textarea></label>
+              <button class="primary full" type="submit">Cadastrar profissional</button>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><p class="eyebrow">Disponibilidade</p><h3>Profissionais</h3></div></div>
+            <div id="professionals-list" class="cards-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-customers" class="view">
+        <div class="panel">
+          <div class="panel-header"><div><p class="eyebrow">Relacionamento</p><h3>Clientes cadastrados</h3></div></div>
+          <div id="customers-list" class="table-wrap"></div>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

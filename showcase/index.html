@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstração visual do AgendaHub SaaS, um sistema multiempresa de agendamento de serviços.">
+  <meta name="theme-color" content="#102f2b">
+  <title>AgendaHub SaaS · Portfolio Edition</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="AgendaHub - início"><span>AH</span><strong>AgendaHub</strong><em>Portfolio Edition</em></a>
+    <nav aria-label="Navegação principal">
+      <a href="#produto">Produto</a><a href="#demo">Demo</a><a href="#arquitetura">Arquitetura</a><a href="#qualidade">Qualidade</a>
+    </nav>
+    <a class="header-cta" href="../README.md">Ver documentação</a>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero section">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> SaaS multiempresa · Projeto de portfólio</div>
+        <h1>Agendamentos simples para clientes. <b>Gestão completa para negócios.</b></h1>
+        <p>Um projeto full-stack executável, documentado e testado que demonstra autenticação, multi-tenancy, regras transacionais, API REST, interface responsiva e automação de qualidade.</p>
+        <div class="hero-actions"><a class="primary" href="#demo">Explorar demonstração</a><a class="secondary" href="../docs/architecture.md">Ler arquitetura</a></div>
+        <div class="hero-proof"><span>✓ Sem dependência externa</span><span>✓ Docker em um comando</span><span>✓ Deploy opcional</span></div>
+      </div>
+      <div class="hero-window" aria-label="Prévia do painel">
+        <div class="window-bar"><i></i><i></i><i></i><span>app.agendahub.local</span></div>
+        <div class="window-body">
+          <aside><div class="mini-brand">AH</div><b></b><b></b><b></b><b></b><b></b></aside>
+          <section>
+            <div class="preview-head"><div><small>PAINEL OPERACIONAL</small><strong>Visão geral</strong></div><span>● API online</span></div>
+            <div class="preview-cards"><article><small>Serviços ativos</small><b>4</b></article><article><small>Profissionais</small><b>2</b></article><article><small>Clientes</small><b>5</b></article><article><small>Próximos</small><b>7</b></article></div>
+            <div class="preview-content"><article class="preview-chart"><small>AGENDA DA SEMANA</small><div><i style="height:46%"></i><i style="height:72%"></i><i style="height:58%"></i><i style="height:92%"></i><i style="height:80%"></i><i style="height:34%"></i><i style="height:18%"></i></div></article><article class="preview-list"><small>PRÓXIMOS</small><p><i></i><span><b>Consulta inicial</b>09:00 · Ana Silva</span></p><p><i></i><span><b>Avaliação express</b>10:30 · Bruno Lima</span></p><p><i></i><span><b>Teleatendimento</b>14:00 · Camila Rocha</span></p></article></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="numbers section" aria-label="Indicadores do projeto">
+      <article><strong>4</strong><span>perfis com RBAC</span></article><article><strong>N:N</strong><span>profissionais e serviços</span></article><article><strong>409</strong><span>conflito transacional</span></article><article><strong>80%+</strong><span>cobertura mínima</span></article><article><strong>1</strong><span>comando para executar</span></article>
+    </section>
+
+    <section id="produto" class="section product-section">
+      <div class="section-heading"><div><span class="kicker">PRODUTO</span><h2>Construído como sistema real,<br>apresentado como portfólio.</h2></div><p>A experiência foi pensada para demonstrar valor de negócio e profundidade técnica sem exigir uma instância pública.</p></div>
+      <div class="feature-grid">
+        <article><span>01</span><h3>Agenda inteligente</h3><p>Disponibilidade por profissional, duração, intervalo, bloqueios e prevenção de dupla reserva.</p></article>
+        <article><span>02</span><h3>Multiempresa</h3><p>Isolamento por tenant em todas as consultas e regras de autorização.</p></article>
+        <article><span>03</span><h3>Experiência pública</h3><p>Fluxo de reserva para clientes, do serviço à confirmação do horário.</p></article>
+        <article><span>04</span><h3>Gestão operacional</h3><p>Serviços, profissionais, clientes, agendamentos, status e indicadores.</p></article>
+        <article><span>05</span><h3>Segurança aplicada</h3><p>JWT, refresh rotativo, hash de senha, rate limiting, CORS e erros padronizados.</p></article>
+        <article><span>06</span><h3>Pronto para evoluir</h3><p>Auditoria e Outbox permitem integrações futuras sem acoplar fornecedores.</p></article>
+      </div>
+    </section>
+
+    <section id="demo" class="section demo-section">
+      <div class="section-heading light"><div><span class="kicker">DEMONSTRAÇÃO INTERATIVA</span><h2>Explore os principais módulos.</h2></div><p>Esta demonstração usa dados fictícios e funciona inteiramente no navegador. A aplicação real está no repositório.</p></div>
+      <div class="demo-shell">
+        <aside class="demo-sidebar"><div class="demo-logo"><span>AH</span><strong>AgendaHub</strong></div><nav id="demo-nav"><button class="active" data-demo-view="overview">Visão geral</button><button data-demo-view="appointments">Agendamentos</button><button data-demo-view="services">Serviços</button><button data-demo-view="team">Profissionais</button></nav><div class="demo-user"><span>GM</span><p><b>Gabriel Martins</b><small>Proprietário</small></p></div></aside>
+        <section class="demo-workspace">
+          <header><div><small>CLÍNICA AGENDAHUB DEMO</small><h3 id="demo-title">Visão geral</h3></div><div><span class="online">● API online</span><button id="demo-refresh">Atualizar</button></div></header>
+          <div id="demo-view-overview" class="demo-view active">
+            <div class="metric-grid"><article><span>Serviços ativos</span><strong>4</strong><small>+1 este mês</small></article><article><span>Profissionais</span><strong>2</strong><small>agenda configurada</small></article><article><span>Clientes</span><strong>5</strong><small>+18% no período</small></article><article><span>Próximos</span><strong>7</strong><small>até sexta-feira</small></article></div>
+            <div class="demo-panels"><article><div class="panel-title"><span><small>MOVIMENTO</small><b>Agenda dos próximos 7 dias</b></span><em>tempo real</em></div><div class="big-chart"><i style="height:42%"></i><i style="height:68%"></i><i style="height:54%"></i><i style="height:92%"></i><i style="height:76%"></i><i style="height:35%"></i><i style="height:18%"></i></div><div class="chart-days"><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span><span>dom</span></div></article><article><div class="panel-title"><span><small>DESEMPENHO</small><b>Status</b></span></div><div class="progress-list"><p><span>Confirmados</span><i><b style="width:72%"></b></i><strong>4</strong></p><p><span>Pendentes</span><i><b style="width:52%"></b></i><strong>3</strong></p><p><span>Concluídos</span><i><b style="width:36%"></b></i><strong>2</strong></p><p><span>Cancelados</span><i><b style="width:18%"></b></i><strong>1</strong></p></div></article></div>
+          </div>
+          <div id="demo-view-appointments" class="demo-view"><div class="table-card"><div class="table-head"><div><small>AGENDA</small><h4>Próximos atendimentos</h4></div><button class="accent-button" id="new-booking">+ Novo agendamento</button></div><table><thead><tr><th>Data</th><th>Cliente</th><th>Serviço</th><th>Profissional</th><th>Status</th></tr></thead><tbody id="appointment-rows"></tbody></table></div></div>
+          <div id="demo-view-services" class="demo-view"><div class="demo-card-grid" id="service-cards"></div></div>
+          <div id="demo-view-team" class="demo-view"><div class="demo-card-grid" id="team-cards"></div></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="arquitetura" class="section architecture-section">
+      <div class="section-heading"><div><span class="kicker">ARQUITETURA</span><h2>Camadas claras, regras no lugar certo.</h2></div><p>O monólito modular reduz complexidade operacional sem sacrificar separação de responsabilidades.</p></div>
+      <div class="architecture-map">
+        <article><span>01</span><b>Interface</b><small>HTML · CSS · JavaScript</small></article><i>→</i><article><span>02</span><b>API</b><small>FastAPI · OpenAPI</small></article><i>→</i><article><span>03</span><b>Application</b><small>Casos de uso · DTOs</small></article><i>→</i><article><span>04</span><b>Domain</b><small>Regras · Estados</small></article><i>→</i><article><span>05</span><b>Infrastructure</b><small>SQLAlchemy · PostgreSQL</small></article>
+      </div>
+      <div class="decision-grid"><article><b>Transação primeiro</b><p>Reserva, auditoria e Outbox são persistidas de forma atômica.</p></article><article><b>Tenant obrigatório</b><p>O contexto da empresa acompanha cada operação autenticada.</p></article><article><b>Deploy opcional</b><p>SQLite para avaliação local, PostgreSQL para ambiente real.</p></article></div>
+    </section>
+
+    <section id="qualidade" class="section quality-section">
+      <div class="section-heading light"><div><span class="kicker">ENGENHARIA DE QUALIDADE</span><h2>O repositório também demonstra processo.</h2></div><p>Testes, validação e documentação fazem parte da entrega, não são anexos posteriores.</p></div>
+      <div class="quality-grid"><article><strong>CI</strong><h3>GitHub Actions</h3><p>Lint, formatação, testes, migrações e build da imagem.</p></article><article><strong>QA</strong><h3>Testes automatizados</h3><p>Autenticação, permissões, conflito, idempotência e isolamento.</p></article><article><strong>DX</strong><h3>Onboarding didático</h3><p>README, ADRs, exemplos de API, Postman e scripts.</p></article><article><strong>SEC</strong><h3>Segurança por padrão</h3><p>Segredos externos, CodeQL, Dependabot e headers seguros.</p></article></div>
+    </section>
+
+    <section class="section final-cta"><span class="kicker">AGENDAHUB SAAS</span><h2>Um projeto pronto para ser avaliado,<br>clonado e evoluído.</h2><p>O GitHub é a vitrine principal. Publicação em nuvem é apenas uma possibilidade futura.</p><div><a class="primary" href="../README.md">Abrir README completo</a><a class="secondary" href="../docs/portfolio-guide.md">Guia para avaliadores</a></div></section>
+  </main>
+
+  <footer><a class="brand" href="#inicio"><span>AH</span><strong>AgendaHub</strong></a><p>Projeto demonstrativo com dados fictícios · MIT License</p></footer>
+  <div id="demo-toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
